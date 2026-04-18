@@ -1,0 +1,5 @@
+.vscode/
+working
+node_modules/
+*.env
+*.env.*

@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS members (
+  id    INTEGER PRIMARY KEY AUTOINCREMENT,
+  name  TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS chores (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  title       TEXT NOT NULL,
+  member_id   INTEGER REFERENCES members(id) ON DELETE SET NULL,
+  start_date  TEXT NOT NULL,
+  recurrence  TEXT,
+  end_date    TEXT
+);
+
+CREATE TABLE IF NOT EXISTS completions (
+  id        INTEGER PRIMARY KEY AUTOINCREMENT,
+  chore_id  INTEGER NOT NULL REFERENCES chores(id) ON DELETE CASCADE,
+  date      TEXT NOT NULL,
+  UNIQUE(chore_id, date)
+);
